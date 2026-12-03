@@ -13867,20 +13867,20 @@ static size_t parse_wkb_posns(enum base base, int dims,
     uint32_t count;
     read_uint32(count);
     if (count == 0) return i;
-    if (dims == 2 && !swap && len-i >= count*2*8) {
+    if (dims == 2 && !swap && (len-i)/16 >= count) {
 #if !defined(__x86_64__) && !defined(__aarch64__)
         if (((uintptr_t)(wkb+i))&7) {
             // Must load doubles into an array with an 8-byte boundary.
             size_t cap = posns->cap;
             cap = cap == 0 ? 2 : cap;
-            while (cap < count*2) {
+            while (cap < (size_t)count*2) {
                 cap *= 2;
             }
             double *data = tg_realloc(posns->data, cap*8);
             if (!data) {
                 return PARSE_FAIL;
             }
-            memcpy(data, wkb+i, count*2*8);
+            memcpy(data, wkb+i, (size_t)count*2*8);
             posns->data = data;
             posns->cap = cap;
             posns->len = count/2;
@@ -13892,7 +13892,7 @@ static size_t parse_wkb_posns(enum base base, int dims,
             *points = (void*)(wkb+i);
         }
         *npoints = count;
-        i += count*2*8; 
+        i += (size_t)count*2*8;
     } else {
         for (uint32_t j = 0 ; j < count; j++) {
             read_posn(posn);

@@ -980,6 +980,28 @@ void test_wkb_ewkb_zm() {
     tg_geom_free(geom);
 }
 
+// A position count whose byte size (count*16) wraps a 32-bit integer must not
+// be mistaken for a small, in-bounds amount of data.
+static void test_wkb_posns_count_overflow(void) {
+    struct tg_geom *geom;
+    // LINESTRING with 0x20000000 positions but only one position of data.
+    geom = tg_parse_hex("010200000000000020000000000000f03f0000000000000040");
+    assert(geom);
+    assert(tg_geom_error(geom));
+    tg_geom_free(geom);
+    // LINESTRING with 0x80000001 positions and 16 bytes of data.
+    geom = tg_parse_hex("010200000001000080000000000000f03f0000000000000040");
+    assert(geom);
+    assert(tg_geom_error(geom));
+    tg_geom_free(geom);
+    // POLYGON whose ring has 0x20000000 positions and 16 bytes of data.
+    geom = tg_parse_hex("0103000000010000000000002000000000000000f03f"
+        "0000000000000040");
+    assert(geom);
+    assert(tg_geom_error(geom));
+    tg_geom_free(geom);
+}
+
 int main(int argc, char **argv) {
     do_test(test_wkb_ewkb_zm);
     do_test(test_wkb_basic_syntax);
@@ -991,5 +1013,6 @@ int main(int argc, char **argv) {
     do_test(test_wkb_various);
     do_test(test_wkb_big_shapes);
     do_test(test_wkb_geometrycollection);
+    do_test(test_wkb_posns_count_overflow);
     return 0;
 }
