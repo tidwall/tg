@@ -122,7 +122,7 @@ TG_EXTERN int tg_geom_num_geometries(const struct tg_geom *geom);
 TG_EXTERN const struct tg_geom *tg_geom_geometry_at(const struct tg_geom *geom,
     int index);
 TG_EXTERN const char *tg_geom_extra_json(const struct tg_geom *geom);
-TG_EXTERN const char *tg_geom_extra_json2(const struct tg_geom *geom, 
+TG_EXTERN const char *tg_geom_extra_jsonn(const struct tg_geom *geom, 
     size_t *jsonlen);
 TG_EXTERN bool tg_geom_is_empty(const struct tg_geom *geom);
 TG_EXTERN int tg_geom_dims(const struct tg_geom *geom);
@@ -131,7 +131,7 @@ TG_EXTERN bool tg_geom_has_m(const struct tg_geom *geom);
 TG_EXTERN double tg_geom_z(const struct tg_geom *geom);
 TG_EXTERN double tg_geom_m(const struct tg_geom *geom);
 TG_EXTERN const double *tg_geom_extra_coords(const struct tg_geom *geom);
-TG_EXTERN const double *tg_geom_extra_coords2(const struct tg_geom *geom, 
+TG_EXTERN const double *tg_geom_extra_coordsn(const struct tg_geom *geom, 
     int *ncoords);
 TG_EXTERN int tg_geom_num_extra_coords(const struct tg_geom *geom);
 TG_EXTERN size_t tg_geom_memsize(const struct tg_geom *geom);
@@ -7072,7 +7072,7 @@ const double *tg_geom_extra_coords(const struct tg_geom *geom) {
 /// @note These are the raw coordinates provided by a constructor like 
 /// tg_geom_new_polygon_z() or from a parsed source like WKT "POLYGON Z ...".
 /// @see tg_geom_extra_coords()
-const double *tg_geom_extra_coords2(const struct tg_geom *geom, int *ncoords)
+const double *tg_geom_extra_coordsn(const struct tg_geom *geom, int *ncoords)
 {
     if (!geom || geom->head.base != BASE_GEOM || geom->head.type == TG_POINT) {
         return NULL;
@@ -12445,7 +12445,7 @@ const char *tg_geom_extra_json(const struct tg_geom *geom) {
 /// did not come from GeoJSON or there is no extra JSON.
 /// @note The returned string does not need to be freed.
 /// @see tg_parse_geojson()
-const char *tg_geom_extra_json2(const struct tg_geom *geom, size_t *jsonlen) {
+const char *tg_geom_extra_jsonn(const struct tg_geom *geom, size_t *jsonlen) {
     const char *xjson = 0;
     size_t xjsonlen = 0;
     if (geom && geom->head.base == BASE_GEOM &&

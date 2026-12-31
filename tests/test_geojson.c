@@ -17,7 +17,7 @@ void __geom_geojson_match(int line, const struct tg_geom *geom, const char *jstr
         const char *j0 = tg_geom_extra_json(geom);
         size_t jlen0 = 0;
         size_t jlen1 = 0;
-        const char *j1 = tg_geom_extra_json2(geom, &jlen1);
+        const char *j1 = tg_geom_extra_jsonn(geom, &jlen1);
         assert(j0 == j1);
         if (j0) {
             jlen0 = strlen(j0);
