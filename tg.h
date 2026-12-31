@@ -118,6 +118,7 @@ bool tg_geom_has_m(const struct tg_geom *geom);
 double tg_geom_z(const struct tg_geom *geom);
 double tg_geom_m(const struct tg_geom *geom);
 const double *tg_geom_extra_coords(const struct tg_geom *geom);
+const double *tg_geom_extra_coords2(const struct tg_geom *geom, int *ncoords);
 int tg_geom_num_extra_coords(const struct tg_geom *geom);
 size_t tg_geom_memsize(const struct tg_geom *geom);
 void tg_geom_search(const struct tg_geom *geom, struct tg_rect rect,

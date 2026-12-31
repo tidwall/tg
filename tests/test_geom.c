@@ -170,6 +170,8 @@ void test_geom_linestring() {
     assert(tg_geom_dims(g) == 3);
     assert(tg_geom_num_extra_coords(g) == 8);
     assert(tg_geom_extra_coords(g)[1] == 2);
+    int ncoords;
+    assert(tg_geom_extra_coords2(g, &ncoords)[1] == 2 && ncoords == 8);
     assert(pointeq(tg_geom_point(g), P(5, 5)));
     assert(tg_geom_intersects(g, lil1));
     tg_geom_free(g);

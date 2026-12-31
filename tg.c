@@ -131,6 +131,8 @@ TG_EXTERN bool tg_geom_has_m(const struct tg_geom *geom);
 TG_EXTERN double tg_geom_z(const struct tg_geom *geom);
 TG_EXTERN double tg_geom_m(const struct tg_geom *geom);
 TG_EXTERN const double *tg_geom_extra_coords(const struct tg_geom *geom);
+TG_EXTERN const double *tg_geom_extra_coords2(const struct tg_geom *geom, 
+    int *ncoords);
 TG_EXTERN int tg_geom_num_extra_coords(const struct tg_geom *geom);
 TG_EXTERN size_t tg_geom_memsize(const struct tg_geom *geom);
 TG_EXTERN void tg_geom_search(const struct tg_geom *geom, struct tg_rect rect,
@@ -7058,6 +7060,25 @@ bool tg_geom_intersects_xy(const struct tg_geom *a, double x, double y) {
 const double *tg_geom_extra_coords(const struct tg_geom *geom) {
     if (!geom || geom->head.base != BASE_GEOM || geom->head.type == TG_POINT) {
         return NULL;
+    }
+    return geom->coords;
+}
+
+/// Get the extra coordinates for a geometry.
+/// @param geom Input geometry
+/// @param ncoords Output json length, optional
+/// @return Array of coordinates
+/// @return NULL if there are no extra coordinates 
+/// @note These are the raw coordinates provided by a constructor like 
+/// tg_geom_new_polygon_z() or from a parsed source like WKT "POLYGON Z ...".
+/// @see tg_geom_extra_coords()
+const double *tg_geom_extra_coords2(const struct tg_geom *geom, int *ncoords)
+{
+    if (!geom || geom->head.base != BASE_GEOM || geom->head.type == TG_POINT) {
+        return NULL;
+    }
+    if (ncoords) {
+        *ncoords = geom->ncoords;
     }
     return geom->coords;
 }
